@@ -4,7 +4,6 @@ import Navbar from '../components/Navbar.astro';
 import Hero from '../components/Hero.astro';
 import ResearchAreas from '../components/ResearchAreas.astro';
 import Publications from '../components/Publications.astro';
-import CV from '../components/CV.astro';
 ---
 
 <BaseLayout title="Meibin Chen — Quantitative Health Researcher" description="Meibin Chen is a quantitative researcher and PhD candidate in Systems Engineering at Johns Hopkins University, building simulation and causal models of health systems for forecasting and intervention evaluation.">
@@ -14,13 +13,13 @@ import CV from '../components/CV.astro';
       <Hero />
       <ResearchAreas />
       <Publications />
-      <CV />
     </main>
   </div>
 
 <script>
   function showSection(hash: string) {
-    const id = hash.slice(1) || 'about';
+    const requested = hash.slice(1);
+    const id = requested && document.getElementById(requested)?.classList.contains('section') ? requested : 'about';
     document.querySelectorAll<HTMLElement>('main .section').forEach(s => {
       s.classList.toggle('active', s.id === id);
     });

@@ -6,7 +6,7 @@ const year = new Date().getFullYear();
 const navLinks = [
   { label: 'Research', href: '#research' },
   { label: 'Publications', href: '#publications' },
-  { label: 'CV', href: '#cv' },
+  { label: 'CV', href: '/cv.pdf', external: true },
 ];
 ---
 
@@ -37,7 +37,7 @@ const navLinks = [
       </div>
       <nav>
         {navLinks.map(link => (
-          <a href={link.href} class="nav-link">{link.label}</a>
+          <a href={link.href} class="nav-link" {...(link.external ? { target: '_blank', rel: 'noopener' } : {})}>{link.label}</a>
         ))}
       </nav>
     </div>
@@ -53,7 +53,7 @@ const navLinks = [
   </label>
   <nav class="mobile-nav">
     {navLinks.map(link => (
-      <a href={link.href}>{link.label}</a>
+      <a href={link.href} {...(link.external ? { target: '_blank', rel: 'noopener' } : {})}>{link.label}</a>
     ))}
   </nav>
 </header>
