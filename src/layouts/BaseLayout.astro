@@ -9,6 +9,7 @@ interface Props {
 
 const { title, description = 'Personal academic website' } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/images/meibin-chen-600.jpg', Astro.site);
 ---
 
 <!doctype html>
@@ -22,6 +23,8 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl.toString()} />
+    <meta property="og:image" content={ogImage.toString()} />
+    <meta name="twitter:card" content="summary" />
     <link rel="canonical" href={canonicalUrl.toString()} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

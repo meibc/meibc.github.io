@@ -1,7 +1,7 @@
 ---
 title: "Maternal Health & Service Delivery Redesign Modeling"
 area: "Quantitative Modeling of Complex Systems"
-summary: ""
+summary: "Using multi-agent modeling to simulate how referral pathways, community trust, facility readiness, and implementation constraints shape maternal and neonatal outcomes in health system redesign efforts."
 ---
 
 ## Overview

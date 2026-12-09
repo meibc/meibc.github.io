@@ -1,7 +1,7 @@
 ---
 title: "Expert-informed Causal Structure Elicitation"
 area: "Decision Support & Participatory Methods"
-summary: ""
+summary: "Using participatory modeling and stakeholder engagement to elicit causal assumptions, feedback loops, implementation barriers, and context-specific mechanisms."
 ---
 
 ## Overview

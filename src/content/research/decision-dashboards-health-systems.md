@@ -1,7 +1,7 @@
 ---
 title: Decision Dashboards for Health Systems
 area: "Decision Support & Participatory Methods"
-summary: ""
+summary: "Building interactive tools that translate model outputs, uncertainty, and intervention scenarios into accessible information for planning and decision-making."
 ---
 
 ## Overview

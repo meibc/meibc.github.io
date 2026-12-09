@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import PageTitle from './PageTitle.astro';
 import workingPapers from '../data/working-papers.json';
+import presentations from '../data/presentations.json';
 
 const publications = await getCollection('publications');
 const sorted = publications.sort((a, b) => {
@@ -52,7 +53,7 @@ const additionalPublications = deduped.filter((pub) => !selectedIds.has(pub.id))
               ) : (
                 <span>{paper.title}</span>
               )}{' '}
-              <span class="meta">- {paper.status} ({paper.outlet})</span>
+              <span class="meta">— {paper.status}, {paper.outlet}</span>
             </li>
           ))}
         </ul>
@@ -79,19 +80,27 @@ const additionalPublications = deduped.filter((pub) => !selectedIds.has(pub.id))
           <p class="meta">No additional publications listed yet.</p>
         )}
       </div>
+
+      <div class="pub-block">
+        <h3 class="pub-block-title">Selected Presentations</h3>
+        <ul class="pub-bullets">
+          {presentations.map((talk) => (
+            <li>
+              {talk.link ? (
+                <a href={talk.link} target="_blank" rel="noopener">{talk.title}</a>
+              ) : (
+                <span>{talk.title}</span>
+              )}{' '}
+              <span class="meta">— {talk.type}, {talk.venue}, {talk.year}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-  .publications-shell {
-    padding-left: 50px;
-  }
-
-  #publications {
-    padding-top: 78px;
-  }
-
   .pub-sections {
     display: flex;
     flex-direction: column;
@@ -110,7 +119,7 @@ const additionalPublications = deduped.filter((pub) => !selectedIds.has(pub.id))
 
   .pub-block-title {
     font-size: 1rem;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--text);
     margin-bottom: 8px;
   }
@@ -139,16 +148,6 @@ const additionalPublications = deduped.filter((pub) => !selectedIds.has(pub.id))
 
   .meta {
     color: var(--text-dim);
-  }
-
-  @media (max-width: 768px) {
-    .publications-shell {
-      padding-left: 0;
-    }
-
-    #publications {
-      padding-top: 1rem;
-    }
   }
 
 </style>

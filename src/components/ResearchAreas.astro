@@ -48,14 +48,6 @@ const items = research as ResearchItem[];
 </section>
 
 <style>
-  .research-shell {
-    padding-left: 50px;
-  }
-
-  #research {
-    padding-top: 78px;
-  }
-
   .research-grid {
     display: grid;
     gap: 2rem;
@@ -86,7 +78,7 @@ const items = research as ResearchItem[];
   .read-more {
     font-size: 0.9rem;
     color: var(--color-accent);
-    font-weight: 600;
+    font-weight: 700;
     text-decoration: none;
   }
 
@@ -102,12 +94,12 @@ const items = research as ResearchItem[];
     color: var(--color-accent);
     text-decoration: underline;
     text-underline-offset: 2px;
-    text-decoration-color: rgba(95, 127, 161, 0.42);
+    text-decoration-color: color-mix(in srgb, var(--slate) 42%, transparent);
   }
 
   .aux-link:hover {
     color: var(--color-accent-light);
-    text-decoration-color: rgba(71, 105, 140, 0.62);
+    text-decoration-color: color-mix(in srgb, var(--slate-dim) 62%, transparent);
   }
 
   .read-more:hover {
@@ -117,13 +109,6 @@ const items = research as ResearchItem[];
   }
 
   @media (max-width: 768px) {
-    .research-shell {
-      padding-left: 0;
-    }
-
-    #research {
-      padding-top: 1rem;
-    }
 
     .research-grid {
       gap: 1.4rem;

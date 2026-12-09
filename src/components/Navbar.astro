@@ -30,7 +30,7 @@ const navLinks = [
           )
         }
         <p class="site-title"><strong>PhD Candidate</strong></p>
-        <p class="site-affiliation">Department of Systems Engineering,<br />Johns Hopkins University</p>
+        <p class="site-affiliation">Systems Engineering<br />Johns Hopkins University</p>
       </a>
       <div class="sidebar-social">
         <SocialLinks links={profile.socialLinks} />
@@ -150,7 +150,7 @@ const navLinks = [
   }
 
   .sidebar-social :global(.social-links a:hover) {
-    color: #5F7FA1;
+    color: var(--slate);
     transform: translateY(-1px);
   }
 
@@ -184,12 +184,12 @@ const navLinks = [
     content: '';
     width: 0;
     height: 1px;
-    background: rgba(95, 127, 161, 0.9);
+    background: color-mix(in srgb, var(--slate) 90%, transparent);
     transition: width 0.2s ease;
   }
 
   .nav-link:hover {
-    color: #47698C;
+    color: var(--slate-dim);
   }
 
   .nav-link:hover::before {
@@ -197,7 +197,7 @@ const navLinks = [
   }
 
   .nav-link.active {
-    color: #47698C;
+    color: var(--slate-dim);
   }
 
   .nav-link.active::before {
@@ -210,16 +210,16 @@ const navLinks = [
     font-size: 0.74rem;
     line-height: 1.5;
     text-align: center;
-    color: rgba(61, 61, 61, 0.72);
+    color: rgba(61, 61, 61, 0.88);
     border-top: 1px solid rgba(61, 61, 61, 0.18);
   }
 
   .sidebar-footer a {
-    color: #5F7FA1;
+    color: var(--slate);
   }
 
   .sidebar-footer a:hover {
-    color: #47698C;
+    color: var(--slate-dim);
   }
 
   /* ── Mobile ── */
@@ -292,7 +292,7 @@ const navLinks = [
 
     .mobile-nav a {
       font-family: var(--font-sans);
-      font-weight: 600;
+      font-weight: 700;
       color: rgba(61, 61, 61, 0.92);
       text-decoration: none;
       padding: 0.62rem 0;

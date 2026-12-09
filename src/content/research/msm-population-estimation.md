@@ -1,7 +1,7 @@
 ---
 title: Latent Population Estimation for HIV Surveillance
 area: "Data & Inference"
-summary: ""
+summary: "Integrating census, survey, and surveillance data to estimate hard-to-measure priority HIV populations for resource allocation and public health planning."
 ---
 
 ## Overview

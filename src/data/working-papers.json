@@ -1,19 +1,18 @@
 [
   {
-    "title": "Visualizing Stigma and HIV Service Engagement: A Participatory Approach Using Causal Loop Diagrams",
-    "status": "under review",
-    "outlet": "BMC Public Health"
-  },
-  {
     "title": "A Health Systems Innovation to Reduce Global Maternal Deaths: Quantitative Systems Modeling of Service Delivery Redesign for Maternal Health",
-    "status": "preprint, under review",
-    "outlet": "Nature Health",
+    "status": "preprint; under review",
+    "outlet": "Communications Health",
     "link": "https://www.researchsquare.com/article/rs-8352244/v1"
   },
   {
-    "title": "Bridging Causal Loop Diagrams and Quantitative Simulation: A Data-Informed Framework for Estimating Latent Social Dynamics",
-    "status": "Parallel Talk",
-    "outlet": "IC2S2 2026, ISD 2026",
-    "link": "https://drive.google.com/file/d/1s6C5TlUuTu5OlcVBqJSBkjNchio8vaS8/view?usp=sharing"
+    "title": "The Population Impact of Healthcare Stigma on the HIV Care Continuum among Men Who Have Sex with Men: A Modeling Analysis",
+    "status": "under review",
+    "outlet": "Journal of the International AIDS Society"
+  },
+  {
+    "title": "An Open-Source Adaptive Wiki Survey Platform for Community-Engaged Prioritization of Implementation Strategies",
+    "status": "submitted",
+    "outlet": "Frontiers in Health Services"
   }
 ]

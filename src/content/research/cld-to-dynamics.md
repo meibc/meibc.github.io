@@ -1,7 +1,7 @@
 ---
 title: "Translating Causal Maps into Dynamical Socio-Behavioral Models"
 area: "Data & Inference"
-summary: ""
+summary: "Developing a data-informed method to instantiate calibrated dynamic models from qualitative causal maps for forecasting, counterfactual analysis, and intervention evaluation."
 ---
 
 ## Overview

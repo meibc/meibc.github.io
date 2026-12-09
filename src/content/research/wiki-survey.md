@@ -1,7 +1,7 @@
 ---
 title: "Wiki-Surveys for Health System Prioritization"
 area: "Decision Support & Participatory Methods"
-summary: ""
+summary: "Applying wiki-survey methods to crowdsource, organize, and prioritize participant-generated ideas for smoking cessation program design."
 ---
 
 ## Wiki-Surveys for Smoking Cessation Strategy Prioritization

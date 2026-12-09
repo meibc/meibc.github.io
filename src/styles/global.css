@@ -19,12 +19,12 @@
   --navy:      #F5F1EB;
   --beige:     #FEFEFD;
   --beige-mid: #d8d4cd;
-  --slate:     #5F7FA1;
-  --slate-dim: #47698C;
+  --slate:     #4D6F94;
+  --slate-dim: #3A5A7C;
   --gold:      #c9a961;
   --text:      #3D3D3D;
   --text-mid:  #555555;
-  --text-dim:  #8a8480;
+  --text-dim:  #6f6a66;
   --rule:      rgba(0,0,0,0.1);
 
   /* ── Semantic Aliases ── */
@@ -32,7 +32,7 @@
   --color-text:           var(--text);
   --color-text-secondary: var(--text-mid);
   --color-accent:         var(--slate);
-  --color-accent-light:   #47698C;
+  --color-accent-light:   var(--slate-dim);
   --color-border:         var(--rule);
 
   /* ── Layout ── */
@@ -115,8 +115,12 @@ img {
    ═══════════════════════════════════════════════════════════════ */
 
 .section {
-  padding: 2.25rem 32px;
+  padding: 78px 32px 2.25rem;
   display: none;
+}
+
+.section > .container {
+  padding-left: 50px;
 }
 
 .section.active {
@@ -185,6 +189,10 @@ img {
 
   .main-panel {
     min-height: calc(100vh - var(--mobile-header-height));
+  }
+
+  .section > .container {
+    padding-left: 0;
   }
 
   .section {

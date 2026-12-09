@@ -1,7 +1,7 @@
 ---
 title: "Socio-Behavioral Feedbacks in HIV Service Engagement"
 area: "Quantitative Modeling of Complex Systems"
-summary: ""
+summary: "Modeling the dynamic interactions of social stigma, disclosure, care experiences, and prevention behaviors on downstream HIV outcomes."
 ---
 ## Overview
 

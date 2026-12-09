@@ -200,7 +200,7 @@ const { Content } = await render(work);
     content: '';
     width: 0;
     height: 1px;
-    background: rgba(95, 127, 161, 0.9);
+    background: color-mix(in srgb, var(--slate) 90%, transparent);
     transition: width 0.2s ease;
     flex: 0 0 auto;
   }
@@ -224,7 +224,7 @@ const { Content } = await render(work);
 
   .section-link-h3 {
     font-size: 0.76rem;
-    font-weight: 600;
+    font-weight: 700;
     color: rgba(61, 61, 61, 0.75);
     letter-spacing: 0.045em;
     margin-top: -2px;
@@ -295,7 +295,7 @@ const { Content } = await render(work);
     gap: 0.55rem;
     margin: 2px 0 18px;
     padding: 0 0 0 10px;
-    border-left: 2px solid rgba(95, 127, 161, 0.32);
+    border-left: 2px solid color-mix(in srgb, var(--slate) 32%, transparent);
     font-size: 0.82rem;
     line-height: 1.2;
     color: #706a65;
@@ -315,7 +315,7 @@ const { Content } = await render(work);
     font-family: var(--font-sans);
     font-size: 0.82rem;
     color: #3f678f;
-    font-weight: 600;
+    font-weight: 700;
   }
 
   :global(.project-links a:hover) {

@@ -5,12 +5,12 @@
     "My research has informed program evaluation for an <a href=\"https://jacarandahealth.org/\" target=\"_blank\" rel=\"noopener noreferrer\">NGO in Kenya</a>, supported Gates Foundation investments in <a href=\"https://www.qure.ai/us/news-press-coverages/qureai-secures-major-global-health-grant-to-build-ai-powered-point-of-care-ultrasound\" target=\"_blank\" rel=\"noopener noreferrer\">point-of-care ultrasound</a>, and helped foreground <a href=\"https://aidsvu.org/news-updates/the-new-jhu-stigma-dashboard/\" target=\"_blank\" rel=\"noopener noreferrer\">stigma</a> nationally in HIV service delivery.",
     "You can read more about my ongoing work in the Research or Publications sections, or check out my GitHub, LinkedIn, or Google Scholar profiles."
   ],
-  "photo": "/images/research/meibin-chen.png",
+  "photo": "/images/meibin-chen-600.jpg",
   "email": "mchen148@jhu.edu",
   "socialLinks": [
     { "platform": "googleScholar", "url": "https://scholar.google.com/citations?hl=en&user=oX4PyY8AAAAJ&view_op=list_works&sortby=pubdate", "label": "Google Scholar" },
     { "platform": "github", "url": "https://github.com/meibc", "label": "GitHub" },
-    { "platform": "linkedin", "url": "https://linkedin.com/in/", "label": "LinkedIn" },
+    { "platform": "linkedin", "url": "https://www.linkedin.com/in/meibin-c/", "label": "LinkedIn" },
     { "platform": "email", "url": "mailto:mchen148@jhu.edu", "label": "Email" }
   ]
 }
