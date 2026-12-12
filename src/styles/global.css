@@ -37,7 +37,7 @@
   /* ── Layout ── */
   --sidebar-bg:            var(--navy);
   --sidebar-width:         270px;
-  --mobile-header-height:  74px;
+  --mobile-header-height:  56px;
   --max-width:             980px;
 
   /* ── Typography ── */
@@ -195,7 +195,7 @@ img {
   }
 
   .section {
-    padding: 1rem 0.9rem;
+    padding: 1.5rem 1.25rem 3rem;
     scroll-margin-top: calc(var(--mobile-header-height) + 8px);
   }
 

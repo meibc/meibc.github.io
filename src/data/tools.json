@@ -1,0 +1,32 @@
+[
+  {
+    "id": "stigmascope",
+    "name": "StigmaScope",
+    "kind": "Interactive dashboard",
+    "open": "Open StigmaScope",
+    "href": "https://StigmaScope.com",
+    "image": "/images/tools/stigmascope.jpg",
+    "desc": "Explore how changes in stigma could shift PrEP use, testing and HIV outcomes across U.S. states.",
+    "related": "Related paper: healthcare stigma and the HIV care continuum (Journal of the International AIDS Society, under review)."
+  },
+  {
+    "id": "sdr",
+    "name": "Service Delivery Redesign dashboard",
+    "kind": "Interactive dashboard",
+    "open": "Open dashboard",
+    "href": "https://sdr-dashboard-2025-j746auefxbp4fh8r642ryj.streamlit.app/",
+    "image": "/images/tools/sdr-dashboard.jpg",
+    "desc": "Explore model scenarios for maternal health service delivery redesign in Kakamega County, Kenya: turn interventions on and off and compare outcomes.",
+    "related": "Related paper: quantitative systems modeling of service delivery redesign (Communications Health, preprint)."
+  },
+  {
+    "id": "wiki",
+    "name": "Adaptive wiki survey platform",
+    "kind": "Web platform · open source",
+    "open": "Open platform",
+    "href": "https://impact-s2s.up.railway.app/",
+    "image": "",
+    "desc": "A pairwise-comparison survey that ranks implementation strategies overall and by stakeholder group.",
+    "related": "Related paper: Frontiers in Health Services (submitted)."
+  }
+]

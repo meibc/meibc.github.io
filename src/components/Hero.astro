@@ -1,5 +1,7 @@
 ---
 import profile from '../data/profile.json';
+import ConceptMap from './ConceptMap.astro';
+import SocialLinks from './SocialLinks.astro';
 
 const bioParagraphs = Array.isArray(profile.bio)
   ? profile.bio
@@ -34,12 +36,37 @@ const linkifyBio = (text: string) =>
 
 <section id="about" class="section hero">
   <div class="container">
-    <h1 class="hero-name">{profile.name}</h1>
+    <div class="hero-head">
+      {profile.photo && <img class="hero-photo" src={profile.photo} alt="" loading="eager" decoding="async" />}
+      <div>
+        <h1 class="hero-name">{profile.name}</h1>
+        <p class="hero-role">PhD Candidate<br />Systems Engineering<br />Johns Hopkins University</p>
+        <div class="hero-social"><SocialLinks links={profile.socialLinks} /></div>
+      </div>
+    </div>
     {bioParagraphs.map((paragraph) => (
       <p class="hero-bio" set:html={linkifyBio(paragraph)}></p>
     ))}
+
+    <div class="hero-map">
+      <p class="hero-prompt">Click a concept to explore what I've worked on.</p>
+      <ConceptMap light />
+    </div>
   </div>
 </section>
+
+<script is:inline>
+  {
+    // A concept on the homepage map opens the Research page with it selected.
+    document.querySelectorAll('#about [data-concept]').forEach((b) =>
+      b.addEventListener('click', () => {
+        location.hash = 'research';
+        window.rmSelect?.([b.dataset.concept]);
+        window.scrollTo(0, 0);
+      })
+    );
+  }
+</script>
 
 <style>
   .hero-bio {
@@ -52,6 +79,50 @@ const linkifyBio = (text: string) =>
 
   .hero-bio + .hero-bio {
     margin-top: 1.25rem;
+  }
+
+  .hero-map {
+    margin-top: 2.5rem;
+  }
+
+  .hero-prompt {
+    font-size: 1rem;
+    color: var(--color-text);
+    margin-bottom: 0.9rem;
+  }
+
+  .hero-photo,
+  .hero-role,
+  .hero-social {
+    display: none;
+  }
+
+  .hero-photo {
+    width: 84px;
+    height: 84px;
+    border-radius: 999px;
+    object-fit: cover;
+    border: 1px solid rgba(61, 61, 61, 0.22);
+    flex: none;
+  }
+
+  .hero-role {
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: var(--color-text-secondary);
+  }
+
+  .hero-social {
+    margin-top: 8px;
+  }
+
+  .hero-social :global(.social-links) {
+    margin-top: 0;
+    gap: 12px;
+  }
+
+  .hero-social :global(.social-links a) {
+    color: rgba(61, 61, 61, 0.78);
   }
 
   .hero-name {
@@ -78,13 +149,33 @@ const linkifyBio = (text: string) =>
 
   @media (max-width: 768px) {
     .hero-bio {
-      font-size: 0.94rem;
-      line-height: 1.62;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--color-text);
     }
 
-    /* the fixed mobile header already shows the name */
+    .hero-map {
+      margin-top: 2rem;
+    }
+
+    /* The sidebar is hidden on phones, so the homepage shows the photo,
+       role and links next to the name instead. */
+    .hero-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-photo,
+    .hero-role,
+    .hero-social {
+      display: block;
+    }
+
     .hero-name {
-      display: none;
+      font-size: 1.75rem;
+      margin-bottom: 4px;
     }
   }
 </style>
