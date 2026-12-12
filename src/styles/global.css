@@ -16,15 +16,14 @@
 
 :root {
   /* ── Core Palette ── */
-  --navy:      #F5F1EB;
-  --beige:     #FEFEFD;
-  --beige-mid: #d8d4cd;
+  --navy:      #F4F5F7;
+  --beige:     #FFFFFF;
+  --beige-mid: #D6D9DE;
   --slate:     #4D6F94;
   --slate-dim: #3A5A7C;
-  --gold:      #c9a961;
   --text:      #3D3D3D;
   --text-mid:  #555555;
-  --text-dim:  #6f6a66;
+  --text-dim:  #686D75;
   --rule:      rgba(0,0,0,0.1);
 
   /* ── Semantic Aliases ── */

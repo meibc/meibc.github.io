@@ -18,20 +18,8 @@ const publications = defineCollection({
     }).optional(),
     selected: z.boolean().default(false),
     highlight: z.boolean().default(false),
+    listed: z.boolean().default(true),
   }),
 });
 
-const research = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/research' }),
-  schema: z.object({
-    title: z.string(),
-    area: z.string(),
-    summary: z.string(),
-    links: z.object({
-      paper: z.string().optional(),
-      code: z.string().optional(),
-    }).optional(),
-  }),
-});
-
-export const collections = { publications, research };
+export const collections = { publications };

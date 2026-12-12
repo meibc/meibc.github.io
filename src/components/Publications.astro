@@ -3,151 +3,281 @@ import { getCollection } from 'astro:content';
 import PageTitle from './PageTitle.astro';
 import workingPapers from '../data/working-papers.json';
 import presentations from '../data/presentations.json';
+import profile from '../data/profile.json';
 
-const publications = await getCollection('publications');
-const sorted = publications.sort((a, b) => {
-  if (b.data.year !== a.data.year) return b.data.year - a.data.year;
-  return a.data.title.localeCompare(b.data.title);
-});
+const ME = 'Meibin Chen';
+const scholar = profile.socialLinks?.find((l: { platform: string }) => l.platform === 'googleScholar')?.url;
 
-const deduped = sorted.filter((pub, index, arr) => {
-  const key = `${pub.data.title}|${pub.data.venue}|${pub.data.year}`;
-  return index === arr.findIndex((other) => `${other.data.title}|${other.data.venue}|${other.data.year}` === key);
-});
+const published = (await getCollection('publications'))
+  .filter((p) => p.data.listed)
+  .sort((a, b) => b.data.year - a.data.year || a.data.title.localeCompare(b.data.title));
 
-const explicitlySelected = deduped.filter((pub) => pub.data.selected);
-const selectedPublications = explicitlySelected.length > 0 ? explicitlySelected : deduped.slice(0, 3);
-const selectedIds = new Set(selectedPublications.map((pub) => pub.id));
-const additionalPublications = deduped.filter((pub) => !selectedIds.has(pub.id));
+// "Meibin Chen" -> "Chen M"; long lists keep the first three, me and the last author.
+const short = (n: string) => {
+  const parts = n.replace(/\./g, '').split(/\s+/);
+  return `${parts.at(-1)} ${parts.slice(0, -1).map((p) => p[0]).join('')}`;
+};
+const authorLine = (authors: string[]) => {
+  const me = authors.indexOf(ME);
+  const keep = authors.length <= 6
+    ? authors.map((_, i) => i)
+    : [...new Set([0, 1, 2, me, authors.length - 1])].filter((i) => i >= 0).sort((a, b) => a - b);
+  return {
+    parts: keep.map((i, k) => ({ name: short(authors[i]), me: i === me, gap: k > 0 && i - keep[k - 1] > 1 })),
+    total: authors.length > 6 ? authors.length : 0,
+  };
+};
+
+type Row = {
+  year: number;
+  title: string;
+  href?: string;
+  authors?: ReturnType<typeof authorLine>;
+  venue: string;
+  place?: string;
+  pill?: string;
+  links: { label: string; href: string }[];
+};
+
+const withYears = (rows: Row[]) => rows.map((r, i) => ({ ...r, showYear: i === 0 || rows[i - 1].year !== r.year }));
+
+const sections = [
+  {
+    id: 'published',
+    label: 'Peer-reviewed',
+    rows: withYears(published.map((p) => ({
+      year: p.data.year,
+      title: p.data.title,
+      authors: authorLine(p.data.authors),
+      venue: p.data.venue,
+      links: [
+        p.data.links?.pdf && { label: 'PDF', href: p.data.links.pdf },
+        p.data.links?.doi && { label: 'DOI', href: p.data.links.doi },
+        p.data.links?.code && { label: 'Code', href: p.data.links.code },
+      ].filter(Boolean) as Row['links'],
+    }))),
+  },
+  {
+    id: 'review',
+    label: 'Under review',
+    heading: 'Under review & preprints',
+    rows: withYears(workingPapers.map((w) => ({
+      year: w.year,
+      title: w.title,
+      venue: w.outlet,
+      pill: w.status,
+      links: w.link ? [{ label: 'Preprint', href: w.link }] : [],
+    }))),
+  },
+  {
+    id: 'talks',
+    label: 'Presentations',
+    rows: withYears(presentations.map((t) => ({
+      year: t.year,
+      title: t.title,
+      venue: t.venue,
+      place: t.location,
+      pill: t.type,
+      links: t.link ? [{ label: 'Slides', href: t.link }] : [],
+    }))),
+  },
+];
+const total = sections.reduce((n, s) => n + s.rows.length, 0);
 ---
 
 <section id="publications" class="section">
-  <div class="container publications-shell">
+  <div class="container pubs">
     <PageTitle title="Publications" />
-    <div class="pub-sections">
-      <div class="pub-block">
-        <h3 class="pub-block-title">Selected Publications</h3>
-        <ul class="pub-bullets">
-          {selectedPublications.map((pub) => (
-            <li>
-              {(pub.data.links?.doi || pub.data.links?.pdf) ? (
-                <a href={pub.data.links?.doi ?? pub.data.links?.pdf} target="_blank" rel="noopener">
-                  {pub.data.title}
-                </a>
-              ) : (
-                <span>{pub.data.title}</span>
-              )}{' '}
-              <span class="meta">({pub.data.venue}, {pub.data.year})</span>
-            </li>
-          ))}
-        </ul>
-      </div>
 
-      <div class="pub-block">
-        <h3 class="pub-block-title">Working Papers &amp; Under Review</h3>
-        <ul class="pub-bullets">
-          {workingPapers.map((paper) => (
-            <li>
-              {paper.link ? (
-                <a href={paper.link} target="_blank" rel="noopener">{paper.title}</a>
-              ) : (
-                <span>{paper.title}</span>
-              )}{' '}
-              <span class="meta">— {paper.status}, {paper.outlet}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div class="pub-block">
-        <h3 class="pub-block-title">Additional Publications</h3>
-        {additionalPublications.length > 0 ? (
-          <ul class="pub-bullets">
-            {additionalPublications.map((pub) => (
-              <li>
-                {(pub.data.links?.doi || pub.data.links?.pdf) ? (
-                  <a href={pub.data.links?.doi ?? pub.data.links?.pdf} target="_blank" rel="noopener">
-                    {pub.data.title}
-                  </a>
-                ) : (
-                  <span>{pub.data.title}</span>
-                )}{' '}
-                <span class="meta">({pub.data.venue}, {pub.data.year})</span>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p class="meta">No additional publications listed yet.</p>
-        )}
-      </div>
-
-      <div class="pub-block">
-        <h3 class="pub-block-title">Selected Presentations</h3>
-        <ul class="pub-bullets">
-          {presentations.map((talk) => (
-            <li>
-              {talk.link ? (
-                <a href={talk.link} target="_blank" rel="noopener">{talk.title}</a>
-              ) : (
-                <span>{talk.title}</span>
-              )}{' '}
-              <span class="meta">— {talk.type}, {talk.venue}, {talk.year}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+    <div class="pubs-tabs" role="group" aria-label="Show">
+      <button type="button" data-tab="all" aria-pressed="true">All <span>{total}</span></button>
+      {sections.map((s) => (
+        <button type="button" data-tab={s.id} aria-pressed="false">{s.label} <span>{s.rows.length}</span></button>
+      ))}
     </div>
+
+    {sections.map((s) => (
+      <div class="pubs-sec" data-sec={s.id}>
+        <h3 class="pubs-h">{s.heading ?? s.label} <span>{s.rows.length}</span></h3>
+        <ol class="pubs-list">
+          {s.rows.map((r) => (
+            <li class="pubs-row">
+              <span class="pubs-year">{r.showYear && r.year}</span>
+              <div>
+                <p class="pubs-title">{r.title}</p>
+                {r.authors && (
+                  <p class="pubs-authors">
+                    {r.authors.parts.map((a, k) => (
+                      <>{k > 0 && (a.gap ? ', … ' : ', ')}{a.me ? <b>{a.name}</b> : a.name}</>
+                    ))}
+                    {r.authors.total > 0 && <span class="pubs-count"> · {r.authors.total} authors</span>}
+                  </p>
+                )}
+                <div class="pubs-foot">
+                  <span class="pubs-venue">{r.venue}{r.place && <span class="pubs-place"> · {r.place}</span>}</span>
+                  <span class="pubs-actions">
+                    {r.pill && <span class="pubs-pill">{r.pill}</span>}
+                    {r.links.map((l) => (
+                      <a class="pubs-link" href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a>
+                    ))}
+                  </span>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    ))}
+
+    {scholar && (
+      <p class="pubs-note">
+        For a complete list, including earlier work in immunology, see my
+        <a href={scholar} target="_blank" rel="noopener noreferrer">Google Scholar profile</a>.
+      </p>
+    )}
   </div>
 </section>
 
-<style>
-  .pub-sections {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    max-width: 64ch;
+<script is:inline>
+  {
+    const root = document.querySelector('#publications .pubs');
+    const tabs = [...root.querySelectorAll('[data-tab]')];
+    const secs = [...root.querySelectorAll('[data-sec]')];
+    tabs.forEach((b) =>
+      b.addEventListener('click', () => {
+        const t = b.dataset.tab;
+        tabs.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        secs.forEach((s) => (s.hidden = t !== 'all' && s.dataset.sec !== t));
+      })
+    );
   }
+</script>
 
-  .pub-block {
-    padding: 14px 0;
+<style>
+  .pubs { container-type: inline-size; }
+
+  .pubs-tabs {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 0;
+    background: var(--color-bg);
     border-bottom: 1px solid var(--rule);
   }
 
-  .pub-block:last-child {
-    border-bottom: none;
+  .pubs-tabs button {
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(61, 61, 61, 0.2);
+    background: #fff;
+    font: 700 0.875rem var(--font-sans);
+    color: var(--color-text);
+    cursor: pointer;
   }
 
-  .pub-block-title {
-    font-size: 1rem;
+  .pubs-tabs button span { font-weight: 400; opacity: 0.75; }
+  .pubs-tabs button:hover { border-color: var(--slate); }
+  .pubs-tabs button[aria-pressed='true'] { background: var(--slate); border-color: var(--slate); color: #fff; }
+  .pubs-tabs button:focus-visible { outline: 2px solid var(--slate); outline-offset: 2px; }
+
+  .pubs-sec[hidden] { display: none; }
+
+  .pubs-h {
+    margin: 2.75rem 0 4px;
+    font-size: 0.8rem;
     font-weight: 700;
-    color: var(--text);
-    margin-bottom: 8px;
-  }
-
-  .pub-bullets {
-    list-style: disc;
-    padding-left: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-
-  .pub-bullets li {
-    color: var(--slate);
-    line-height: 1.55;
-  }
-
-  .pub-bullets a {
-    color: var(--slate);
-    text-decoration: none;
-  }
-
-  .pub-bullets a:hover {
-    color: var(--slate-dim);
-  }
-
-  .meta {
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     color: var(--text-dim);
   }
 
+  .pubs-h span { font-weight: 400; color: #8a8f96; }
+
+  .pubs-list { list-style: none; }
+
+  .pubs-row {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 0 24px;
+    padding: 20px 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .pubs-year {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--slate);
+    padding-top: 2px;
+  }
+
+  .pubs-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--color-text);
+  }
+
+  .pubs-authors {
+    margin-top: 6px;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--text-dim);
+  }
+
+  .pubs-authors b { color: var(--color-text); }
+  .pubs-count { color: #8a8f96; }
+
+  .pubs-foot {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 10px;
+  }
+
+  .pubs-venue { font-size: 0.875rem; font-style: italic; color: var(--text-mid); }
+  .pubs-place { font-style: normal; color: #8a8f96; }
+
+  .pubs-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+  .pubs-pill {
+    font-size: 0.75rem;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #EEF1F4;
+    color: var(--text-dim);
+    white-space: nowrap;
+  }
+
+  .pubs-link {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--slate);
+    text-decoration: none;
+    padding: 4px 10px;
+    border: 1px solid rgba(77, 111, 148, 0.3);
+    border-radius: 999px;
+  }
+
+  .pubs-link:hover { background: #EEF1F4; color: var(--slate-dim); }
+
+  .pubs-note {
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--color-text-secondary);
+  }
+
+  @container (max-width: 560px) {
+    .pubs-row { grid-template-columns: minmax(0, 1fr); }
+    .pubs-year:empty { display: none; }
+    .pubs-year { margin-bottom: 4px; }
+  }
 </style>

@@ -1,0 +1,261 @@
+{
+  "_note": "Research concept map. Concept x/y are positions on an 880x420 canvas. Each work: kind is Paper, Dashboard or Platform; status is shown as a small tag (leave empty when published); tags lists the concept ids it touches. Lines between concepts are computed from shared tags.",
+  "concepts": [
+    {
+      "id": "mat",
+      "label": "Maternal & newborn health",
+      "x": 120,
+      "y": 95
+    },
+    {
+      "id": "hss",
+      "label": "Health systems",
+      "x": 110,
+      "y": 240
+    },
+    {
+      "id": "imp",
+      "label": "Implementation science",
+      "x": 230,
+      "y": 350
+    },
+    {
+      "id": "dyn",
+      "label": "Dynamic modeling",
+      "x": 300,
+      "y": 130
+    },
+    {
+      "id": "dec",
+      "label": "Decision support",
+      "x": 360,
+      "y": 290
+    },
+    {
+      "id": "eval",
+      "label": "Intervention evaluation",
+      "x": 470,
+      "y": 190
+    },
+    {
+      "id": "map",
+      "label": "Systems mapping",
+      "x": 455,
+      "y": 60
+    },
+    {
+      "id": "par",
+      "label": "Participatory methods",
+      "x": 540,
+      "y": 345
+    },
+    {
+      "id": "beh",
+      "label": "Behavioral dynamics",
+      "x": 600,
+      "y": 110
+    },
+    {
+      "id": "stg",
+      "label": "Stigma",
+      "x": 680,
+      "y": 230
+    },
+    {
+      "id": "hiv",
+      "label": "HIV prevention & care",
+      "x": 740,
+      "y": 80
+    },
+    {
+      "id": "pha",
+      "label": "Population health analytics",
+      "x": 770,
+      "y": 320
+    }
+  ],
+  "works": [
+    {
+      "title": "Implementation pathways of a health services delivery redesign model to improve maternal and newborn outcomes in Kenya",
+      "kind": "Paper",
+      "venue": "BMJ Global Health",
+      "year": 2026,
+      "status": "",
+      "href": "https://doi.org/10.1136/bmjgh-2024-018240",
+      "desc": "Traces how a service delivery redesign for maternal and newborn care was put into practice in Kakamega County, Kenya.",
+      "tags": [
+        "mat",
+        "hss",
+        "imp",
+        "eval"
+      ]
+    },
+    {
+      "title": "Integrating systems and implementation science in modeling and evaluating complex health interventions: reflections from service delivery redesign in Kakamega, Kenya",
+      "kind": "Paper",
+      "venue": "Health Policy and Planning",
+      "year": 2026,
+      "status": "",
+      "href": "https://doi.org/10.1093/heapol/czaf099",
+      "desc": "Reflections on combining systems modeling and implementation science to evaluate a complex health intervention.",
+      "tags": [
+        "mat",
+        "hss",
+        "dyn",
+        "map",
+        "imp",
+        "eval"
+      ]
+    },
+    {
+      "title": "Visualizing stigma and HIV service engagement: a participatory approach using causal loop diagrams",
+      "kind": "Paper",
+      "venue": "BMC Public Health",
+      "year": 2026,
+      "status": "",
+      "href": "https://doi.org/10.1186/s12889-026-28414-w",
+      "desc": "Uses participatory causal loop diagrams, built with community members and experts, to map how stigma shapes HIV service engagement.",
+      "tags": [
+        "hiv",
+        "stg",
+        "map",
+        "par",
+        "beh"
+      ]
+    },
+    {
+      "title": "A health systems innovation to reduce global maternal deaths: quantitative systems modeling of service delivery redesign for maternal health",
+      "kind": "Paper",
+      "venue": "Communications Health",
+      "year": 2026,
+      "status": "preprint",
+      "href": "https://www.researchsquare.com/article/rs-8352244/v1",
+      "desc": "A quantitative systems model of how service delivery redesign could reduce maternal deaths.",
+      "tags": [
+        "mat",
+        "hss",
+        "dyn",
+        "beh",
+        "eval",
+        "dec"
+      ]
+    },
+    {
+      "title": "The population impact of healthcare stigma on the HIV care continuum among men who have sex with men: a modeling analysis",
+      "kind": "Paper",
+      "venue": "Journal of the International AIDS Society",
+      "year": 2026,
+      "status": "under review",
+      "href": "",
+      "desc": "Models how healthcare stigma affects each step of the HIV care continuum among men who have sex with men.",
+      "tags": [
+        "hiv",
+        "stg",
+        "dyn",
+        "beh",
+        "eval"
+      ]
+    },
+    {
+      "title": "An open-source adaptive wiki survey platform for community-engaged prioritization of implementation strategies",
+      "kind": "Paper",
+      "venue": "Frontiers in Health Services",
+      "year": 2026,
+      "status": "submitted",
+      "href": "",
+      "desc": "Describes an open-source adaptive wiki survey that lets communities rank implementation strategies.",
+      "tags": [
+        "par",
+        "imp",
+        "dec"
+      ]
+    },
+    {
+      "title": "StigmaScope",
+      "kind": "Dashboard",
+      "venue": "Live site",
+      "year": null,
+      "status": "",
+      "href": "https://StigmaScope.com",
+      "desc": "Explore how changes in stigma could shift PrEP use, testing and HIV outcomes across U.S. states.",
+      "tags": [
+        "hiv",
+        "stg",
+        "dyn",
+        "beh",
+        "eval",
+        "dec"
+      ]
+    },
+    {
+      "title": "Service Delivery Redesign dashboard",
+      "kind": "Dashboard",
+      "venue": "Live site",
+      "year": null,
+      "status": "",
+      "href": "https://sdr-dashboard-2025-j746auefxbp4fh8r642ryj.streamlit.app/",
+      "desc": "Explore model scenarios for maternal health service delivery redesign in Kakamega County.",
+      "tags": [
+        "mat",
+        "hss",
+        "dyn",
+        "eval",
+        "dec"
+      ]
+    },
+    {
+      "title": "Adaptive wiki survey platform",
+      "kind": "Platform",
+      "venue": "Live site",
+      "year": null,
+      "status": "",
+      "href": "https://impact-s2s.up.railway.app/",
+      "desc": "A pairwise-comparison survey that ranks implementation strategies overall and by stakeholder group.",
+      "tags": [
+        "par",
+        "imp",
+        "dec"
+      ]
+    },
+    {
+      "title": "Health-related quality of life among women aging with and without HIV in Peru",
+      "kind": "Paper",
+      "venue": "PLOS One",
+      "year": 2022,
+      "status": "",
+      "href": "https://doi.org/10.1371/journal.pone.0269000",
+      "desc": "Compares health-related quality of life among women aging with and without HIV in Peru.",
+      "tags": [
+        "hiv",
+        "pha"
+      ]
+    },
+    {
+      "title": "A new strategy to quantitatively identify hot-spot areas in growth of new HIV infections for targeted interventions",
+      "kind": "Paper",
+      "venue": "Frontiers in Public Health",
+      "year": 2021,
+      "status": "",
+      "href": "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2021.680867/full",
+      "desc": "A quantitative strategy to find hot-spot areas of new HIV infections for targeted interventions.",
+      "tags": [
+        "hiv",
+        "pha",
+        "dec"
+      ]
+    },
+    {
+      "title": "Identifying major drivers of incident HIV infection using recent infection testing algorithms to precisely inform targeted prevention",
+      "kind": "Paper",
+      "venue": "International Journal of Infectious Diseases",
+      "year": 2020,
+      "status": "",
+      "href": "https://www.sciencedirect.com/science/article/pii/S1201971220321378",
+      "desc": "Uses recent infection testing algorithms to identify the main drivers of new HIV infections.",
+      "tags": [
+        "hiv",
+        "pha"
+      ]
+    }
+  ]
+}

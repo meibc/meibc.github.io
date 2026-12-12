@@ -1,18 +1,21 @@
 [
   {
-    "title": "A Health Systems Innovation to Reduce Global Maternal Deaths: Quantitative Systems Modeling of Service Delivery Redesign for Maternal Health",
-    "status": "preprint; under review",
+    "title": "A health systems innovation to reduce global maternal deaths: quantitative systems modeling of service delivery redesign for maternal health",
+    "status": "preprint · under review",
     "outlet": "Communications Health",
+    "year": 2026,
     "link": "https://www.researchsquare.com/article/rs-8352244/v1"
   },
   {
-    "title": "The Population Impact of Healthcare Stigma on the HIV Care Continuum among Men Who Have Sex with Men: A Modeling Analysis",
+    "title": "The population impact of healthcare stigma on the HIV care continuum among men who have sex with men: a modeling analysis",
     "status": "under review",
-    "outlet": "Journal of the International AIDS Society"
+    "outlet": "Journal of the International AIDS Society",
+    "year": 2026
   },
   {
-    "title": "An Open-Source Adaptive Wiki Survey Platform for Community-Engaged Prioritization of Implementation Strategies",
+    "title": "An open-source adaptive wiki survey platform for community-engaged prioritization of implementation strategies",
     "status": "submitted",
-    "outlet": "Frontiers in Health Services"
+    "outlet": "Frontiers in Health Services",
+    "year": 2026
   }
 ]

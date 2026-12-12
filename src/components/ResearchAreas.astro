@@ -1,135 +1,450 @@
 ---
 import PageTitle from './PageTitle.astro';
-import research from '../data/research.json';
+import data from '../data/research-map.json';
 
-type ResearchItem = {
-  title: string;
-  preview: string;
-  viewMore: string;
-  paper?: string;
-  code?: string;
-  abstract?: string;
-  methodology?: string;
-};
+type Concept = { id: string; label: string; x: number; y: number };
+type Work = { title: string; kind: string; venue: string; year: number | null; status: string; href: string; desc: string; tags: string[] };
 
-const items = research as ResearchItem[];
+const W = 880;
+const H = 420;
+const concepts = data.concepts as Concept[];
+const works = data.works as Work[];
+
+const count = (id: string) => works.filter((w) => w.tags.includes(id)).length;
+const byId = Object.fromEntries(concepts.map((c) => [c.id, c]));
+
+const edges: { a: string; b: string; k: number }[] = [];
+concepts.forEach((a, i) =>
+  concepts.slice(i + 1).forEach((b) => {
+    const k = works.filter((w) => w.tags.includes(a.id) && w.tags.includes(b.id)).length;
+    if (k) edges.push({ a: a.id, b: b.id, k });
+  })
+);
+const labels = Object.fromEntries(concepts.map((c) => [c.id, c.label]));
 ---
 
 <section id="research" class="section">
-  <div class="container research-shell">
+  <div class="container rm">
     <PageTitle title="Research" />
 
-    <div class="research-grid">
-      {items.map((item) => (
-        <article class="research-row">
-          <div class="research-copy">
-            <h3>{item.title}</h3>
-            <p>{item.preview}</p>
-            <div class="research-links">
-              {item.paper && (
-                <a href={item.paper} class="aux-link" target="_blank" rel="noopener noreferrer">Paper</a>
-              )}
-              {item.abstract && (
-                <a href={item.abstract} class="aux-link" target="_blank" rel="noopener noreferrer">Abstract</a>
-              )}
-              {item.code && (
-                <a href={item.code} class="aux-link" target="_blank" rel="noopener noreferrer">Code</a>
-              )}
-              {item.methodology && (
-                <a href={item.methodology} class="aux-link" target="_blank" rel="noopener noreferrer">Methodology</a>
-              )}
-              <a href={item.viewMore} class="read-more">Read more →</a>
-            </div>
-          </div>
-        </article>
+    <p class="rm-intro">
+      I work where implementation science meets systems science. These are the ideas that run through my work, and how they connect.
+    </p>
+    <p class="rm-hint">Select one concept to see the papers and tools behind it. Select more to find the work where they meet.</p>
+
+    <div class="rm-map" role="group" aria-label="Research concepts">
+      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
+        {edges.map((e) => (
+          <line
+            data-a={e.a}
+            data-b={e.b}
+            x1={byId[e.a].x}
+            y1={byId[e.a].y}
+            x2={byId[e.b].x}
+            y2={byId[e.b].y}
+            stroke-width={1 + e.k}
+            vector-effect="non-scaling-stroke"
+          />
+        ))}
+      </svg>
+      {concepts.map((c) => {
+        const d = 14 + 4 * count(c.id);
+        return (
+          <button
+            type="button"
+            class="rm-node"
+            data-concept={c.id}
+            aria-pressed="false"
+            style={`left:${(c.x / W) * 100}%;top:${(c.y / H) * 100}%;--d:${d}px`}
+          >
+            <span class="rm-dot"></span>
+            <span class="rm-label">{c.label}</span>
+          </button>
+        );
+      })}
+    </div>
+
+    <div class="rm-chips" role="group" aria-label="Research concepts">
+      {concepts.map((c) => (
+        <button type="button" class="rm-chip" data-concept={c.id} aria-pressed="false">{c.label}</button>
       ))}
     </div>
+
+    <div class="rm-legend">
+      <span class="rm-key">Circle size: number of works. Line thickness: works that share both concepts.</span>
+      <span class="rm-count" data-rm-count>{works.length} works below ↓</span>
+    </div>
+
+    <div class="rm-results" aria-live="polite">
+      <div class="rm-head">
+        <h3 data-rm-title>All work</h3>
+        <button type="button" class="rm-clear" data-rm-clear hidden>Clear</button>
+      </div>
+      <p class="rm-note" data-rm-note>All {works.length} works, newest first.</p>
+
+      <ul class="rm-list">
+        {works.map((w) => (
+          <li class="rm-work" data-work data-tags={w.tags.join(' ')}>
+            <span class="rm-work-top">
+              <span class="rm-meta">
+                <span class={`rm-kind rm-kind--${w.kind.toLowerCase()}`}>{w.kind}</span>
+                {w.venue}{w.year && ` · ${w.year}`}
+              </span>
+              {w.status && <span class="rm-status">{w.status}</span>}
+            </span>
+            {w.href ? (
+              <a class="rm-work-title" href={w.href} target="_blank" rel="noopener noreferrer">{w.title} <span aria-hidden="true">↗</span></a>
+            ) : (
+              <span class="rm-work-title">{w.title}</span>
+            )}
+            <span class="rm-desc">{w.desc}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <p class="rm-foot">Papers, talks and work under review are listed under <a href="#publications">Publications</a>.</p>
   </div>
 </section>
 
+<script is:inline define:vars={{ labels }}>
+  {
+    const root = document.querySelector('#research .rm');
+    const works = [...root.querySelectorAll('[data-work]')].map((el) => ({ el, tags: el.dataset.tags.split(' ') }));
+    const controls = [...root.querySelectorAll('[data-concept]')];
+    const lines = [...root.querySelectorAll('line')];
+    const title = root.querySelector('[data-rm-title]');
+    const note = root.querySelector('[data-rm-note]');
+    const countEl = root.querySelector('[data-rm-count]');
+    const clear = root.querySelector('[data-rm-clear]');
+    let sel = [];
+
+    const match = (s) => works.filter((w) => s.every((t) => w.tags.includes(t)));
+    const plural = (n) => n + (n === 1 ? ' work' : ' works');
+
+    function update() {
+      let list = sel.length ? match(sel) : works;
+      const names = sel.map((s) => labels[s]);
+      if (!sel.length) note.textContent = `All ${works.length} works, newest first.`;
+      else if (list.length) note.textContent = `${plural(list.length)} touch ${names.join(' + ')}.`;
+      else {
+        const score = (w) => sel.filter((t) => w.tags.includes(t)).length;
+        const best = Math.max(...works.map(score));
+        list = works.filter((w) => score(w) === best);
+        note.textContent = `Nothing combines all ${sel.length} yet. Closest: works with ${best} of them.`;
+      }
+      title.textContent = sel.length ? names.join(' + ') : 'All work';
+      countEl.textContent = `${plural(list.length)} below ↓`;
+      clear.hidden = !sel.length;
+
+      controls.forEach((b) => {
+        const id = b.dataset.concept;
+        const on = sel.includes(id);
+        b.setAttribute('aria-pressed', String(on));
+        b.classList.toggle('is-dim', !on && sel.length > 0 && match([...sel, id]).length === 0);
+      });
+      lines.forEach((l) => {
+        const a = sel.includes(l.dataset.a), b = sel.includes(l.dataset.b);
+        l.setAttribute('class', a && b ? 'is-both' : a || b ? 'is-on' : sel.length ? 'is-dim' : '');
+      });
+      let i = 0;
+      works.forEach((w) => {
+        const show = list.includes(w);
+        w.el.hidden = !show;
+        w.el.classList.remove('is-in');
+        if (show) {
+          w.el.style.setProperty('--i', i++);
+          void w.el.offsetWidth;
+          w.el.classList.add('is-in');
+        }
+      });
+    }
+
+    controls.forEach((b) =>
+      b.addEventListener('click', () => {
+        const id = b.dataset.concept;
+        sel = sel.includes(id) ? sel.filter((x) => x !== id) : [...sel, id];
+        update();
+      })
+    );
+    clear.addEventListener('click', () => {
+      sel = [];
+      update();
+    });
+  }
+</script>
+
 <style>
-  .research-grid {
-    display: grid;
-    gap: 2rem;
+  .rm {
+    container-type: inline-size;
   }
 
-  .research-row {
-    display: block;
-    padding: 0.9rem 0;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-  }
-
-  .research-copy h3 {
-    font-size: 1.16rem;
-    line-height: 1.25;
+  .rm-intro {
+    font-size: 1.1rem;
+    line-height: 1.55;
     color: var(--color-text);
-    margin-bottom: 0.5rem;
-    font-weight: 700;
+    max-width: 62ch;
+    margin-bottom: 0.6rem;
   }
 
-  .research-copy p {
+  .rm-hint {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--text-dim);
+    max-width: 62ch;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── Map ── */
+  .rm-map {
+    position: relative;
+    aspect-ratio: 880 / 420;
+    background: #F7F8FA;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+  }
+
+  .rm-map svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .rm-map line {
+    stroke: #C9CED6;
+    transition: stroke 0.25s, opacity 0.25s;
+  }
+
+  .rm-map line.is-on { stroke: color-mix(in srgb, var(--slate) 55%, #fff); }
+  .rm-map line.is-both { stroke: var(--slate-dim); }
+  .rm-map line.is-dim { opacity: 0.45; }
+
+  .rm-node {
+    position: absolute;
+    transform: translate(-50%, calc(var(--d) / -2));
+    width: 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    color: var(--color-text);
+    transition: opacity 0.25s;
+  }
+
+  .rm-dot {
+    width: var(--d);
+    height: var(--d);
+    border-radius: 999px;
+    background: #fff;
+    border: 2px solid var(--slate);
+    transition: background 0.2s, box-shadow 0.2s;
+  }
+
+  .rm-label {
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+    background: rgba(247, 248, 250, 0.9);
+    padding: 0 3px;
+    border-radius: 3px;
+  }
+
+  .rm-node:hover .rm-dot { background: color-mix(in srgb, var(--slate) 18%, #fff); }
+  .rm-node[aria-pressed='true'] .rm-dot {
+    background: var(--slate);
+    box-shadow: 0 0 0 3px #F7F8FA, 0 0 0 5px var(--slate-dim);
+  }
+  .rm-node:focus-visible { outline: none; }
+  .rm-node:focus-visible .rm-label { outline: 2px solid var(--slate); outline-offset: 2px; }
+  .is-dim { opacity: 0.3; }
+
+  /* ── Chips (narrow screens) ── */
+  .rm-chips {
+    display: none;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .rm-chip {
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(61, 61, 61, 0.25);
+    background: #fff;
+    font: 400 0.9rem var(--font-sans);
+    color: var(--color-text);
+    cursor: pointer;
+    transition: opacity 0.25s;
+  }
+
+  .rm-chip[aria-pressed='true'] {
+    background: var(--slate);
+    border-color: var(--slate);
+    color: #fff;
+  }
+
+  @container (max-width: 640px) {
+    .rm-map { display: none; }
+    .rm-chips { display: flex; }
+    .rm-key { display: none; }
+  }
+
+  /* ── Legend ── */
+  .rm-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 20px;
+    margin-top: 10px;
+    font-size: 0.82rem;
+    color: var(--text-dim);
+  }
+
+  .rm-count {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--slate);
+  }
+
+  /* ── Results ── */
+  .rm-results { margin-top: 2rem; }
+
+  .rm-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 12px;
+  }
+
+  .rm-head h3 {
+    font-size: 1.06rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .rm-clear {
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(61, 61, 61, 0.25);
+    background: #fff;
+    font: 400 0.875rem var(--font-sans);
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  .rm-note {
+    font-size: 0.875rem;
+    color: var(--text-dim);
+    line-height: 1.5;
+    margin: 4px 0 10px;
+  }
+
+  .rm-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    column-gap: 40px;
+  }
+
+  .rm-work {
+    padding: 14px 0 16px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .rm-work[hidden] { display: none; }
+
+  .rm-work.is-in {
+    animation: rm-pop 0.35s ease both;
+    animation-delay: calc(var(--i, 0) * 50ms);
+  }
+
+  @keyframes rm-pop {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rm-work.is-in { animation: none; }
+    .rm-node, .rm-chip, .rm-map line, .rm-dot { transition: none; }
+  }
+
+  .rm-work-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .rm-work-title {
     font-size: 0.98rem;
-    color: var(--color-text-secondary);
-    line-height: 1.6;
-    margin-bottom: 0.52rem;
-    max-width: 64ch;
-  }
-
-  .read-more {
-    font-size: 0.9rem;
-    color: var(--color-accent);
     font-weight: 700;
+    line-height: 1.4;
+    color: var(--color-text);
     text-decoration: none;
   }
 
-  .research-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.9rem;
+  a.rm-work-title span { color: var(--slate); }
+  a.rm-work-title:hover { color: var(--slate-dim); }
+
+  .rm-desc {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--color-text-secondary);
+  }
+
+  .rm-kind {
+    display: inline-flex;
     align-items: center;
+    gap: 6px;
+    margin-right: 8px;
+    font-weight: 700;
+    color: var(--kind);
   }
 
-  .aux-link {
-    font-size: 0.84rem;
-    color: var(--color-accent);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-    text-decoration-color: color-mix(in srgb, var(--slate) 42%, transparent);
+  .rm-kind::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--kind);
   }
 
-  .aux-link:hover {
-    color: var(--color-accent-light);
-    text-decoration-color: color-mix(in srgb, var(--slate-dim) 62%, transparent);
+  .rm-kind--paper { --kind: var(--slate); }
+  .rm-kind--dashboard { --kind: #2E7D74; }
+  .rm-kind--platform { --kind: #7a5a8a; }
+
+  .rm-status {
+    flex: none;
+    font-size: 0.75rem;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #EEF1F4;
+    color: var(--text-dim);
+    white-space: nowrap;
   }
 
-  .read-more:hover {
-    color: var(--color-accent-light);
-    text-decoration: underline;
-    text-underline-offset: 2px;
+  .rm-meta {
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    line-height: 1.45;
   }
 
-  @media (max-width: 768px) {
-
-    .research-grid {
-      gap: 1.4rem;
-    }
-
-    .research-row {
-      padding: 0.4rem 0 0.75rem;
-    }
-
-    .research-row:last-child {
-      border-bottom: none;
-    }
-
-    .research-copy h3 {
-      font-size: 1.03rem;
-    }
-
-    .research-copy p {
-      font-size: 0.92rem;
-      line-height: 1.55;
-      max-width: 100%;
-    }
+  .rm-foot {
+    margin-top: 2.5rem;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--color-text-secondary);
   }
 </style>

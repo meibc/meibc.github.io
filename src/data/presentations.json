@@ -1,21 +1,24 @@
 [
   {
-    "title": "Bridging Qualitative Causal Maps and Quantitative System Dynamics: A Data-Informed Workflow for Socio-Behavioral Modeling",
-    "venue": "International Conference on Computational Social Science (IC2S2), Burlington, VT",
+    "title": "Bridging qualitative causal maps and quantitative system dynamics: a data-informed workflow for socio-behavioral modeling",
+    "venue": "International Conference on Computational Social Science (IC2S2)",
+    "location": "Burlington, VT",
     "year": 2026,
-    "type": "oral presentation"
+    "type": "Oral presentation"
   },
   {
-    "title": "Bridging Causal Loop Diagrams and Quantitative Simulation: A Data-Informed Framework for Estimating Latent Social Dynamics",
-    "venue": "International System Dynamics Conference, Delft, Netherlands",
+    "title": "Bridging causal loop diagrams and quantitative simulation: a data-informed framework for estimating latent social dynamics",
+    "venue": "International System Dynamics Conference",
+    "location": "Delft, Netherlands",
     "year": 2026,
-    "type": "oral presentation",
+    "type": "Oral presentation",
     "link": "https://drive.google.com/file/d/1s6C5TlUuTu5OlcVBqJSBkjNchio8vaS8/view?usp=sharing"
   },
   {
-    "title": "Assessing the Impact of Health System Interventions on Maternal and Neonatal Health: A Discrete Event Simulation Study",
-    "venue": "Institute for Disease Modeling, Seattle, WA",
+    "title": "Assessing the impact of health system interventions on maternal and neonatal health: a discrete event simulation study",
+    "venue": "Institute for Disease Modeling",
+    "location": "Seattle, WA",
     "year": 2024,
-    "type": "poster"
+    "type": "Poster"
   }
 ]

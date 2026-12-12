@@ -1,5 +1,5 @@
 ---
-title: "A New Strategy to Quantitatively Identify Hot-Spot Areas in Growth of New HIV Infections for Targeted Interventions"
+title: "A new strategy to quantitatively identify hot-spot areas in growth of new HIV infections for targeted interventions"
 authors:
   - "Qiyu Zhu"
   - "Chunnong JiKe"
