@@ -28,9 +28,9 @@ const labels = Object.fromEntries(concepts.map((c) => [c.id, c.label]));
     <PageTitle title="Research" />
 
     <p class="rm-intro">
-      I work where implementation science meets systems science. These are the ideas that run through my work, and how they connect.
+      My research spans several areas of public health, primarily maternal health and HIV. Common threads include health system and behavioral dynamics, intervention evaluation, and decision-making.
     </p>
-    <p class="rm-hint">Select one concept to see the papers and tools behind it. Select more to find the work where they meet.</p>
+    <p class="rm-hint">Select one or more concepts to see the research behind them.</p>
 
     <div class="rm-map" role="group" aria-label="Research concepts">
       <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
@@ -42,7 +42,7 @@ const labels = Object.fromEntries(concepts.map((c) => [c.id, c.label]));
             y1={byId[e.a].y}
             x2={byId[e.b].x}
             y2={byId[e.b].y}
-            stroke-width={1 + e.k}
+            stroke-width={0.5 + 0.5 * e.k}
             vector-effect="non-scaling-stroke"
           />
         ))}
