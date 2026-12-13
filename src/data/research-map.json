@@ -52,7 +52,7 @@
     {
       "id": "beh",
       "label": "Behavioral dynamics",
-      "x": 600,
+      "x": 590,
       "y": 110
     },
     {
@@ -64,7 +64,7 @@
     {
       "id": "hiv",
       "label": "HIV prevention & care",
-      "x": 740,
+      "x": 765,
       "y": 80
     },
     {

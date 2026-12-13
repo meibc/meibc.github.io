@@ -38,7 +38,7 @@
   --sidebar-bg:            var(--navy);
   --sidebar-width:         270px;
   --mobile-header-height:  56px;
-  --max-width:             980px;
+  --max-width:             850px; /* 800px of content after the 50px left padding */
 
   /* ── Typography ── */
   --font-sans: 'Lato', system-ui, -apple-system, sans-serif;
