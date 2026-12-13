@@ -3,9 +3,11 @@ import PageTitle from './PageTitle.astro';
 import ConceptMap from './ConceptMap.astro';
 import data from '../data/research-map.json';
 
-type Work = { title: string; kind: string; venue: string; year: number | null; status: string; href: string; desc: string; tags: string[] };
+type Work = { title: string; kind: string; venue: string; year: number | null; status: string; href: string; desc: string; tags: string[]; project: string };
 
 const works = data.works as Work[];
+const projects = data.projects.map((p) => ({ ...p, works: works.filter((w) => w.project === p.id) }));
+const linkText: Record<string, string> = { Paper: 'Open paper', Talk: 'Open slides', Dashboard: 'Open dashboard', Platform: 'Open platform' };
 const labels = Object.fromEntries(data.concepts.map((c) => [c.id, c.label]));
 ---
 
@@ -30,27 +32,40 @@ const labels = Object.fromEntries(data.concepts.map((c) => [c.id, c.label]));
         <h3 data-rm-title>All work</h3>
         <button type="button" class="rm-clear" data-rm-clear hidden>Clear</button>
       </div>
-      <p class="rm-note" data-rm-note>All {works.length} works, newest first.</p>
+      <p class="rm-note" data-rm-note>All {works.length} works in {projects.length} projects. Click a title to read more.</p>
 
-      <ul class="rm-list">
-        {works.map((w) => (
-          <li class="rm-work" data-work data-tags={w.tags.join(' ')}>
-            <span class="rm-work-top">
-              <span class="rm-meta">
-                <span class={`rm-kind rm-kind--${w.kind.toLowerCase()}`}>{w.kind}</span>
-                {w.venue}{w.year && ` · ${w.year}`}
-              </span>
-              {w.status && <span class="rm-status">{w.status}</span>}
-            </span>
-            {w.href ? (
-              <a class="rm-work-title" href={w.href} target="_blank" rel="noopener noreferrer">{w.title} <span aria-hidden="true">↗</span></a>
-            ) : (
-              <span class="rm-work-title">{w.title}</span>
-            )}
-            <span class="rm-desc">{w.desc}</span>
-          </li>
-        ))}
-      </ul>
+      {projects.map((p) => (
+        <section class="rm-project" data-project>
+          <div class="rm-project-head">
+            <h4>{p.name}</h4>
+            <span class="rm-project-count" data-project-count data-total={p.works.length}>{p.works.length} works</span>
+          </div>
+          <p class="rm-project-blurb">{p.blurb}</p>
+          <ul class="rm-list">
+            {p.works.map((w) => (
+              <li class="rm-work" data-work data-tags={w.tags.join(' ')}>
+                <details>
+                  <summary>
+                    <span class="rm-work-title">{w.title}</span>
+                    <span class="rm-meta">
+                      <span class={`rm-kind rm-kind--${w.kind.toLowerCase()}`}>{w.kind}</span>
+                      {w.venue}{w.year && ` · ${w.year}`}
+                    </span>
+                    <span class="rm-sign" aria-hidden="true"></span>
+                  </summary>
+                  <p class="rm-desc">
+                    {w.desc}
+                    {w.status && <span class="rm-status">{w.status}</span>}
+                    {w.href && (
+                      <a class="rm-open" href={w.href} target="_blank" rel="noopener noreferrer">{linkText[w.kind] ?? 'Open'} <span aria-hidden="true">↗</span></a>
+                    )}
+                  </p>
+                </details>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
 
     <p class="rm-foot">Papers, talks and work under review are listed under <a href="#publications">Publications</a>.</p>
@@ -67,16 +82,26 @@ const labels = Object.fromEntries(data.concepts.map((c) => [c.id, c.label]));
     const note = root.querySelector('[data-rm-note]');
     const countEl = root.querySelector('[data-rm-count]');
     const clear = root.querySelector('[data-rm-clear]');
+    const groups = [...root.querySelectorAll('[data-project]')].map((el) => ({
+      el,
+      count: el.querySelector('[data-project-count]'),
+      works: works.filter((w) => el.contains(w.el)),
+    }));
     let sel = [];
 
     const match = (s) => works.filter((w) => s.every((t) => w.tags.includes(t)));
     const plural = (n) => n + (n === 1 ? ' work' : ' works');
+    const projectsIn = (list) => groups.filter((g) => g.works.some((w) => list.includes(w))).length;
+    const inProjects = (list) => {
+      const n = projectsIn(list);
+      return `${plural(list.length)} in ${n} ${n === 1 ? 'project' : 'projects'}`;
+    };
 
     function update() {
       let list = sel.length ? match(sel) : works;
       const names = sel.map((s) => labels[s]);
-      if (!sel.length) note.textContent = `All ${works.length} works, newest first.`;
-      else if (list.length) note.textContent = `${plural(list.length)} touch ${names.join(' + ')}.`;
+      if (!sel.length) note.textContent = `All ${inProjects(works)}. Click a title to read more.`;
+      else if (list.length) note.textContent = `${inProjects(list)} touch ${names.join(' + ')}.`;
       else {
         const score = (w) => sel.filter((t) => w.tags.includes(t)).length;
         const best = Math.max(...works.map(score));
@@ -107,6 +132,12 @@ const labels = Object.fromEntries(data.concepts.map((c) => [c.id, c.label]));
           void w.el.offsetWidth;
           w.el.classList.add('is-in');
         }
+      });
+      groups.forEach((g) => {
+        const n = g.works.filter((w) => list.includes(w)).length;
+        const total = g.works.length;
+        g.el.hidden = n === 0;
+        g.count.textContent = sel.length ? `${n} of ${total} in this project` : plural(total);
       });
     }
 
@@ -145,6 +176,7 @@ const labels = Object.fromEntries(data.concepts.map((c) => [c.id, c.label]));
 
   .rm-hint {
     font-size: 0.95rem;
+    font-style: italic;
     line-height: 1.55;
     color: var(--text-dim);
     max-width: 62ch;
@@ -209,26 +241,52 @@ const labels = Object.fromEntries(data.concepts.map((c) => [c.id, c.label]));
     margin: 4px 0 10px;
   }
 
-  .rm-list {
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
-    column-gap: 40px;
+  .rm-project {
+    margin-top: 1.75rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--rule);
   }
 
-  .rm-work {
-    padding: 14px 0 16px;
-    border-top: 1px solid var(--rule);
+  .rm-project[hidden] { display: none; }
+
+  .rm-project-head {
     display: flex;
-    flex-direction: column;
-    gap: 4px;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 16px;
   }
+
+  .rm-project-head h4 {
+    font-size: 1.12rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--color-text);
+  }
+
+  .rm-project-count {
+    font-size: 0.82rem;
+    color: #8a8f96;
+    white-space: nowrap;
+  }
+
+  .rm-project-blurb {
+    margin: 4px 0 10px;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--text-dim);
+    max-width: 62ch;
+  }
+
+  .rm-list { list-style: none; }
+
+  .rm-work { border-top: 1px solid rgba(0, 0, 0, 0.05); }
 
   .rm-work[hidden] { display: none; }
 
   .rm-work.is-in {
     animation: rm-pop 0.35s ease both;
-    animation-delay: calc(var(--i, 0) * 50ms);
+    animation-delay: calc(var(--i, 0) * 40ms);
   }
 
   @keyframes rm-pop {
@@ -240,28 +298,58 @@ const labels = Object.fromEntries(data.concepts.map((c) => [c.id, c.label]));
     .rm-work.is-in { animation: none; }
   }
 
-  .rm-work-top {
-    display: flex;
+  .rm-work summary {
+    list-style: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 15.5rem 1rem;
+    gap: 2px 24px;
     align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
+    padding: 11px 0;
+    cursor: pointer;
+  }
+
+  .rm-work summary::-webkit-details-marker { display: none; }
+
+  .rm-work summary:focus-visible {
+    outline: 2px solid var(--slate);
+    outline-offset: 2px;
+    border-radius: 4px;
   }
 
   .rm-work-title {
-    font-size: 0.98rem;
-    font-weight: 700;
-    line-height: 1.4;
+    font-size: 1rem;
+    line-height: 1.45;
     color: var(--color-text);
-    text-decoration: none;
   }
 
-  a.rm-work-title span { color: var(--slate); }
-  a.rm-work-title:hover { color: var(--slate-dim); }
+  .rm-work summary:hover .rm-work-title { color: var(--slate-dim); }
+  .rm-work details[open] .rm-work-title { font-weight: 700; }
+
+  .rm-sign::before { content: '+'; color: #8a8f96; }
+  .rm-work details[open] .rm-sign::before { content: '−'; }
 
   .rm-desc {
-    font-size: 0.9rem;
-    line-height: 1.5;
-    color: var(--color-text-secondary);
+    padding: 0 calc(15.5rem + 48px + 1rem) 16px 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-dim);
+  }
+
+  .rm-open {
+    margin-left: 8px;
+    font-weight: 700;
+    color: var(--slate);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .rm-open:hover { color: var(--slate-dim); }
+
+  @container (max-width: 640px) {
+    .rm-work summary { grid-template-columns: minmax(0, 1fr) 1rem; }
+    .rm-work summary .rm-meta { grid-column: 1; grid-row: 2; }
+    .rm-work summary .rm-sign { grid-column: 2; grid-row: 1; }
+    .rm-desc { padding-right: 0; }
   }
 
   .rm-kind {
@@ -281,12 +369,12 @@ const labels = Object.fromEntries(data.concepts.map((c) => [c.id, c.label]));
     background: var(--kind);
   }
 
-  .rm-kind--paper { --kind: var(--slate); }
+  .rm-kind--paper, .rm-kind--talk { --kind: var(--slate); }
   .rm-kind--dashboard { --kind: #2E7D74; }
-  .rm-kind--platform { --kind: #7a5a8a; }
+  .rm-kind--platform { --kind: #2E7D74; }
 
   .rm-status {
-    flex: none;
+    margin-left: 8px;
     font-size: 0.75rem;
     padding: 3px 8px;
     border-radius: 999px;
@@ -297,7 +385,7 @@ const labels = Object.fromEntries(data.concepts.map((c) => [c.id, c.label]));
 
   .rm-meta {
     font-size: 0.82rem;
-    color: var(--text-dim);
+    color: #8a8f96;
     line-height: 1.45;
   }
 
