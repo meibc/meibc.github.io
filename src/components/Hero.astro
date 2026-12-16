@@ -50,7 +50,8 @@ const linkifyBio = (text: string) =>
     ))}
 
     <div class="hero-map">
-      <p class="hero-prompt">Click a concept to explore what I've worked on.</p>
+      <p class="hero-label">Explore my work</p>
+      <p class="hero-prompt">Click a concept to see what I've worked on.</p>
       <ConceptMap light />
     </div>
   </div>
@@ -78,19 +79,29 @@ const linkifyBio = (text: string) =>
     margin: 0;
   }
 
+  /* Spacing rule: 1rem between related lines, 4rem between sections. */
   .hero-bio + .hero-bio {
-    margin-top: 1.25rem;
+    margin-top: 1rem;
   }
 
   .hero-map {
-    margin-top: 2.5rem;
+    margin-top: 4rem;
+  }
+
+  .hero-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #8a8f96;
+    margin-bottom: 0.5rem;
   }
 
   .hero-prompt {
-    font-size: 0.95rem;
+    font-size: 0.875rem;
     font-style: italic;
     color: var(--text-dim);
-    margin-bottom: 0.9rem;
+    margin-bottom: 1rem;
   }
 
   .hero-photo,

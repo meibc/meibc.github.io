@@ -151,8 +151,8 @@ import tools from '../data/tools.json';
 
   /* ── Preview ── */
   .tool-dialog {
-    width: min(760px, calc(100vw - 32px));
-    max-height: calc(100vh - 48px);
+    width: min(760px, calc(100vw / var(--zoom) - 32px));
+    max-height: calc(100vh / var(--zoom) - 48px);
     padding: 0;
     border: 0;
     border-radius: 12px;

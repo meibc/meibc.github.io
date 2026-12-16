@@ -2,6 +2,16 @@
    RESET
    ═══════════════════════════════════════════════════════════════ */
 
+/* Desktop is shown at 80% scale, the size that reads best on a laptop.
+   Viewport units (vh, vw) get scaled too, so rules that should fill the
+   screen divide by --zoom to undo it. Phones stay at full size. */
+:root { --zoom: 1; }
+
+@media (min-width: 769px) {
+  :root { --zoom: 0.8; }
+  html { zoom: var(--zoom); }
+}
+
 *,
 *::before,
 *::after {
@@ -97,14 +107,14 @@ img {
 .page-layout {
   display: grid;
   grid-template-columns: var(--sidebar-width) 1fr;
-  min-height: 100vh;
+  min-height: calc(100vh / var(--zoom));
   background: var(--color-bg);
 }
 
 .main-panel {
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
+  min-height: calc(100vh / var(--zoom));
   background: var(--color-bg);
   min-width: 0;
 }
