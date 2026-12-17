@@ -77,8 +77,8 @@
   "projects": [
     {
       "id": "sdr",
-      "name": "Service delivery redesign for maternal and newborn health, Kakamega, Kenya",
-      "blurb": "How a county-wide redesign of maternal care was implemented, modeled and evaluated."
+      "name": "Maternal and newborn health systems in Kenya",
+      "blurb": "How implementation shapes the impact of maternal health system interventions in Kenya."
     },
     {
       "id": "stigma",
@@ -146,6 +146,23 @@
         "beh",
         "eval",
         "dec"
+      ],
+      "project": "sdr"
+    },
+    {
+      "title": "Projecting impact from implementation: modeling implementation intensity for a maternal health capacity-building intervention in Kenya",
+      "kind": "Talk",
+      "venue": "IISE Annual Conference & Expo",
+      "year": 2027,
+      "status": "upcoming",
+      "href": "",
+      "desc": "Uses agent-based simulation to project how implementation intensity and county context shape the impact of a maternal health provider mentorship intervention in Kenya.",
+      "tags": [
+        "mat",
+        "hss",
+        "imp",
+        "dyn",
+        "eval"
       ],
       "project": "sdr"
     },

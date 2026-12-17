@@ -1,6 +1,30 @@
 [
   {
+    "title": "Projecting impact from implementation: modeling implementation intensity for a maternal health capacity-building intervention in Kenya",
+    "authors": [
+      "Kelly Larson",
+      "Meibin Chen",
+      "Qiaochu He",
+      "May Chang",
+      "Ayoyemi Oladimeji",
+      "Tingting Ji",
+      "Lekan Shakir Ajijola",
+      "Takeru Igusa",
+      "Olakunle Alonge"
+    ],
+    "venue": "IISE Annual Conference & Expo",
+    "year": 2027,
+    "type": "Oral presentation (co-author)"
+  },
+  {
     "title": "Bridging qualitative causal maps and quantitative system dynamics: a data-informed workflow for socio-behavioral modeling",
+    "authors": [
+      "Meibin Chen",
+      "Amrita Rao",
+      "S. M. Murray",
+      "Stefan Baral",
+      "Takeru Igusa"
+    ],
     "venue": "International Conference on Computational Social Science (IC2S2)",
     "location": "Burlington, VT",
     "year": 2026,
@@ -8,6 +32,13 @@
   },
   {
     "title": "Bridging causal loop diagrams and quantitative simulation: a data-informed framework for estimating latent social dynamics",
+    "authors": [
+      "Meibin Chen",
+      "Amrita Rao",
+      "S. M. Murray",
+      "Stefan Baral",
+      "Takeru Igusa"
+    ],
     "venue": "International System Dynamics Conference",
     "location": "Delft, Netherlands",
     "year": 2026,
@@ -16,6 +47,12 @@
   },
   {
     "title": "Assessing the impact of health system interventions on maternal and neonatal health: a discrete event simulation study",
+    "authors": [
+      "Meibin Chen",
+      "Tingting Ji",
+      "Takeru Igusa",
+      "Olakunle Alonge"
+    ],
     "venue": "Institute for Disease Modeling",
     "location": "Seattle, WA",
     "year": 2024,

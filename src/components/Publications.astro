@@ -14,6 +14,11 @@ const published = (await getCollection('publications'))
 
 // "Meibin Chen" -> "Chen M"; long lists keep the first three, me and the last author.
 const short = (n: string) => {
+  // "Le Guillou, A" keeps a multi-word family name intact.
+  if (n.includes(',')) {
+    const [fam, giv] = n.split(',').map((x) => x.trim());
+    return `${fam} ${giv.replace(/\./g, '').split(/\s+/).map((p) => p[0]).join('')}`;
+  }
   const parts = n.replace(/\./g, '').split(/\s+/);
   return `${parts.at(-1)} ${parts.slice(0, -1).map((p) => p[0]).join('')}`;
 };
@@ -36,6 +41,7 @@ type Row = {
   venue: string;
   place?: string;
   pill?: string;
+  note?: string;
   links: { label: string; href: string }[];
 };
 
@@ -64,8 +70,10 @@ const sections = [
     rows: withYears(workingPapers.map((w) => ({
       year: w.year,
       title: w.title,
+      authors: w.authors ? authorLine(w.authors) : undefined,
       venue: w.outlet,
       pill: w.status,
+      note: w.note,
       links: w.link ? [{ label: 'Preprint', href: w.link }] : [],
     }))),
   },
@@ -75,6 +83,7 @@ const sections = [
     rows: withYears(presentations.map((t) => ({
       year: t.year,
       title: t.title,
+      authors: t.authors ? authorLine(t.authors) : undefined,
       venue: t.venue,
       place: t.location,
       pill: t.type,
@@ -120,6 +129,9 @@ const total = sections.reduce((n, s) => n + s.rows.length, 0);
                     {r.links.map((l) => (
                       <a class="pubs-link" href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a>
                     ))}
+                    {r.note && (
+                      <a class="pubs-link" href={`mailto:${profile.email}?subject=${encodeURIComponent(`Request for manuscript: ${r.title}`)}`}>{r.note}</a>
+                    )}
                   </span>
                 </div>
               </div>

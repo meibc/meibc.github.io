@@ -1,6 +1,19 @@
 [
   {
     "title": "A health systems innovation to reduce global maternal deaths: quantitative systems modeling of service delivery redesign for maternal health",
+    "authors": [
+      "Tingting Ji",
+      "Meibin Chen",
+      "Victor Bwire",
+      "Steve Wandei",
+      "Jacinta Angote Mbelesia",
+      "Job Makoyo",
+      "Cynthia Kahumbura",
+      "Godfrey Mutakha",
+      "Bhekumusa Lukhele",
+      "Takeru Igusa",
+      "Olakunle Alonge"
+    ],
     "status": "preprint · under review",
     "outlet": "Communications Health",
     "year": 2026,
@@ -8,14 +21,37 @@
   },
   {
     "title": "The population impact of healthcare stigma on the HIV care continuum among men who have sex with men: a modeling analysis",
+    "authors": [
+      "S. M. Jenness",
+      "A. Rao",
+      "Le Guillou, A",
+      "U. N. Onwubiko",
+      "Meibin Chen",
+      "T. Sanchez",
+      "S. D. Baral"
+    ],
     "status": "under review",
     "outlet": "Journal of the International AIDS Society",
-    "year": 2026
+    "year": 2026,
+    "note": "Request a copy"
   },
   {
     "title": "An open-source adaptive wiki survey platform for community-engaged prioritization of implementation strategies",
+    "authors": [
+      "A. T. Oladimeji",
+      "H. N. Turner",
+      "K. R. Larson",
+      "Q. He",
+      "Meibin Chen",
+      "M. Clarke",
+      "S. Ahn",
+      "G. L. Daumit",
+      "T. Igusa",
+      "C. T. Yuan"
+    ],
     "status": "submitted",
     "outlet": "Frontiers in Health Services",
-    "year": 2026
+    "year": 2026,
+    "note": "Request a copy"
   }
 ]
